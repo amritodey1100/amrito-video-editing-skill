@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "brand": {
+    "name": "[CREATOR_BRAND_NAME]",
+    "entity": "Personal Creator Brand",
+    "archetype": "Crisp & Editorial",
+    "workflow": "Traditional NLE (DaVinci Resolve / Premiere Pro / Final Cut Pro)",
+    "formats": ["16:9 Master", "9:16 Vertical Cutdown"]
+  },
+  "colors": {
+    "canvas": {
+      "obsidian": "#0B0D10",
+      "charcoalSurface": "#13161C",
+      "elevatedPanel": "#1A1F28",
+      "hairlineBorder": "#262D3B"
+    },
+    "ink": {
+      "primary": "#F4F6F8",
+      "secondary": "#9AA4B2",
+      "muted": "#64748B"
+    },
+    "accent": {
+      "cobaltPrimary": "#2563EB",
+      "cobaltHighlight": "#3B82F6",
+      "cobaltDeep": "#1D4ED8",
+      "cobaltGlow": "rgba(37, 99, 235, 0.24)"
+    },
+    "semantic": {
+      "positive": "#10B981",
+      "warning": "#F59E0B",
+      "negative": "#EF4444"
+    },
+    "cameraGrade": {
+      "profile": "Clean Natural Rec.709",
+      "skinToneTarget": "Neutral-warm natural vectorscope line, zero heavy teal-orange split",
+      "shadowFloorIRE": 5,
+      "highlightCeilingIRE": 95
+    }
+  },
+  "typography": {
+    "families": {
+      "display": "Plus Jakarta Sans, Inter, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale1080p": {
+      "chapterTitle": { "sizePx": 84, "weight": 700, "tracking": "-0.025em", "lineHeight": 1.05 },
+      "lowerThirdName": { "sizePx": 38, "weight": 600, "tracking": "-0.015em", "lineHeight": 1.15 },
+      "lowerThirdMeta": { "sizePx": 22, "weight": 500, "tracking": "0.06em", "family": "mono" },
+      "calloutTitle": { "sizePx": 34, "weight": 600, "tracking": "-0.01em", "lineHeight": 1.2 },
+      "subtitle16x9": { "sizePx": 32, "weight": 500, "tracking": "0em", "lineHeight": 1.3 },
+      "caption9x16": { "sizePx": 58, "weight": 700, "tracking": "-0.015em", "lineHeight": 1.15 },
+      "monoBadge": { "sizePx": 20, "weight": 500, "tracking": "0.08em", "family": "mono" }
+    }
+  },
+  "motion": {
+    "curveName": "Snappy Expo Deceleration",
+    "cssCubicBezier": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "nleSpline": {
+      "inHandle": [0.16, 1.0],
+      "outHandle": [0.3, 1.0],
+      "overshoot": 0
+    },
+    "durationsMs": {
+      "microReveal": 250,
+      "lowerThirdIn": 320,
+      "lowerThirdOut": 220,
+      "chapterCardIn": 400,
+      "calloutBox": 300
+    }
+  },
+  "layoutAndSafeZones": {
+    "landscape16x9": {
+      "masterResolution": "3840x2160",
+      "hdResolution": "1920x1080",
+      "frameRate": [24, 30, 60],
+      "titleSafeMarginPct": 10,
+      "actionSafeMarginPct": 5,
+      "borderRadiusPx": 12
+    },
+    "vertical9x16": {
+      "resolution": "1080x1920",
+      "safeRectPx": {
+        "topClearance": 260,
+        "bottomClearance": 420,
+        "leftClearance": 72,
+        "rightClearance": 150
+      },
+      "captionCenterY": 1340
+    }
+  },
+  "audio": {
+    "signature": "Minimalist Tactile",
+    "dialogueLUFS": -14,
+    "truePeakMaxDBTP": -1.0,
+    "musicBedUnderVoiceLUFS": -30,
+    "musicIntroOutroLUFS": -18,
+    "tactileSfxPeakDBFS": -19
+  }
+}

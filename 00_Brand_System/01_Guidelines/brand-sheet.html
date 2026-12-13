@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brand Design System — Crisp & Editorial Video Kit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0B0D10;
+      --bg-charcoal: #13161C;
+      --bg-elevated: #1A1F28;
+      --border-hairline: #262D3B;
+      --ink-primary: #F4F6F8;
+      --ink-secondary: #9AA4B2;
+      --ink-muted: #64748B;
+      --cobalt-primary: #2563EB;
+      --cobalt-bright: #3B82F6;
+      --cobalt-deep: #1D4ED8;
+      --positive: #10B981;
+      --negative: #EF4444;
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-obsidian);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      padding: 40px 24px 80px;
+    }
+
+    .container { max-width: 1160px; margin: 0 auto; }
+
+    header {
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 28px;
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .mono-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cobalt-bright);
+    }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-top: 6px;
+    }
+
+    .subtitle { color: var(--ink-secondary); font-size: 15px; margin-top: 6px; }
+
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-secondary);
+    }
+
+    section { margin-bottom: 52px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+      border-left: 3px solid var(--cobalt-primary);
+      padding-left: 12px;
+    }
+    h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    /* Color Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 14px;
+    }
+    .swatch {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-expo), border-color 0.25s var(--ease-expo);
+    }
+    .swatch:hover { transform: translateY(-2px); border-color: var(--cobalt-bright); }
+    .swatch-color { height: 76px; border-bottom: 1px solid var(--border-hairline); }
+    .swatch-meta { padding: 12px; }
+    .swatch-name { font-size: 13px; font-weight: 600; }
+    .swatch-hex {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+    .swatch-role { font-size: 11px; color: var(--ink-muted); margin-top: 4px; }
+
+    /* Cards & Previews */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    /* Typography Specimen */
+    .type-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .type-row:last-child { border-bottom: none; }
+    .type-spec {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Graphic Module Previews */
+    .frame-16x9 {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at 75% 25%, rgba(37, 99, 235, 0.16), transparent 55%), var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .chapter-preview .rule {
+      width: 56px;
+      height: 3px;
+      background: var(--cobalt-primary);
+      margin-top: 12px;
+    }
+
+    .lower-third-box {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      background: rgba(19, 22, 28, 0.94);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--cobalt-primary);
+      border-radius: 8px;
+      padding: 10px 16px;
+      transition: transform 0.35s var(--ease-expo), opacity 0.35s var(--ease-expo);
+    }
+    .lower-third-box.hidden { opacity: 0; transform: translateY(16px); }
+
+    .screen-window {
+      width: 84%;
+      height: 76%;
+      margin: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      padding: 14px;
+      position: relative;
+    }
+    .callout-focus {
+      margin-top: 16px;
+      border: 2px solid var(--cobalt-bright);
+      background: rgba(37, 99, 235, 0.10);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    /* 9:16 Safe Zone Preview */
+    .frame-9x16-wrap { display: flex; justify-content: center; }
+    .frame-9x16 {
+      width: 240px;
+      aspect-ratio: 9 / 16;
+      background: linear-gradient(180deg, #151922 0%, #0B0D10 100%);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .safe-zone-box {
+      position: absolute;
+      top: 13.5%;
+      bottom: 22%;
+      left: 6.7%;
+      right: 13.8%;
+      border: 1px dashed rgba(59, 130, 246, 0.55);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 12px;
+    }
+    .caption-9x16 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.15;
+      text-align: center;
+      letter-spacing: -0.015em;
+    }
+    .caption-9x16 .active { color: var(--cobalt-bright); }
+    .ui-ghost-right {
+      position: absolute;
+      right: 10px;
+      bottom: 95px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0.35;
+    }
+    .ui-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--ink-secondary); }
+    .ui-ghost-bottom {
+      position: absolute;
+      left: 12px;
+      right: 40px;
+      bottom: 16px;
+      height: 36px;
+      border-radius: 6px;
+      background: rgba(154, 164, 178, 0.14);
+    }
+
+    button.btn {
+      background: var(--cobalt-primary);
+      color: var(--ink-primary);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s var(--ease-expo);
+    }
+    button.btn:hover { background: var(--cobalt-bright); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--cobalt-bright);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s var(--ease-expo);
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="mono-tag">00 // BRAND DESIGN SYSTEM SPEC</div>
+        <h1>Crisp &amp; Editorial Creator Kit</h1>
+        <p class="subtitle">Dark Obsidian Canvas • Editorial Cobalt Blue • Plus Jakarta Sans + Inter + JetBrains Mono • Clean Natural Rec.709</p>
+      </div>
+      <div class="pill-row">
+        <span class="pill">16:9 Master</span>
+        <span class="pill">9:16 Vertical</span>
+        <span class="pill">Expo Ease-Out</span>
+        <span class="pill">-14 LUFS Voice</span>
+      </div>
+    </header>
+
+    <!-- 1. Colors -->
+    <section>
+      <div class="section-head">
+        <h2>1. Color Palette (Click Swatch to Copy Hex)</h2>
+        <span class="mono-tag">SINGLE-ACCENT DISCIPLINE</span>
+      </div>
+      <div class="swatch-grid">
+        <div class="swatch" onclick="copyHex('#0B0D10')">
+          <div class="swatch-color" style="background:#0B0D10;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Obsidian Canvas</div>
+            <div class="swatch-hex">#0B0D10</div>
+            <div class="swatch-role">Title cards &amp; backgrounds</div>
+          </div>
+        </div>
+        <div class="swatch" onclick="copyHex('#13161C')">
+          <div class="swatch-color" style="background:#13161C;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Charcoal Surface</div>
+            <div class="swatch-hex">#13161C</div>
+            <div class="swatch-role">Lower thirds &amp; cards</div>
+          </div>
+        </div>
+        <div class="swatch" onclick="copyHex('#262D3B')">
+          <div class="swatch-color" style="background:#262D3B;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Hairline Border</div>
+            <div class="swatch-hex">#262D3B</div>
+            <div class="swatch-role">1–2px structural strokes</div>
+          </div>
+        </div>
+        <div class="swatch" onclick="copyHex('#F4F6F8')">
+          <div class="swatch-color" style="background:#F4F6F8;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Primary Ink</div>
+            <div class="swatch-hex">#F4F6F8</div>
+            <div class="swatch-role">Headlines &amp; captions</div>
+          </div>
+        </div>
+        <div class="swatch" onclick="copyHex('#2563EB')">
+          <div class="swatch-color" style="background:#2563EB;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Editorial Cobalt</div>
+            <div class="swatch-hex">#2563EB</div>
+            <div class="swatch-role">Primary brand accent</div>
+          </div>
+        </div>
+        <div class="swatch" onclick="copyHex('#3B82F6')">
+          <div class="swatch-color" style="background:#3B82F6;"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Cobalt Highlight</div>
+            <div class="swatch-hex">#3B82F6</div>
+            <div class="swatch-role">Active caption word &amp; focus</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Typography -->
+    <section>
+      <div class="section-head">
+        <h2>2. Typography Hierarchy (1080p Reference)</h2>
+        <span class="mono-tag">SANS + MONO PAIRING</span>
+      </div>
+      <div class="card">
+        <div class="type-row">
+          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:36px; font-weight:800; letter-spacing:-0.025em;">Chapter Title Card</div>
+          <div class="type-spec">Plus Jakarta Sans Bold • 84px @ 1080p • -0.025em</div>
+        </div>
+        <div class="type-row">
+          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:22px; font-weight:600; letter-spacing:-0.015em;">Creator Name / Lower Third</div>
+          <div class="type-spec">Plus Jakarta Sans SemiBold • 38px @ 1080p • -0.015em</div>
+        </div>
+        <div class="type-row">
+          <div style="font-family:'Inter',sans-serif; font-size:17px; font-weight:500;">Clean editorial subtitles for 16:9 desktop viewing.</div>
+          <div class="type-spec">Inter Medium • 32px @ 1080p • 0em</div>
+        </div>
+        <div class="type-row">
+          <div class="mono-tag" style="font-size:14px;">01 // SYSTEM ARCHITECTURE • @HANDLE</div>
+          <div class="type-spec">JetBrains Mono Medium • 20–22px @ 1080p • +0.08em</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Graphic Module Previews -->
+    <section>
+      <div class="section-head">
+        <h2>3. Core Graphic Modules &amp; Safe Zones</h2>
+        <button class="btn" onclick="replayMotion()">Replay Motion (0.32s Expo)</button>
+      </div>
+      <div class="grid-2">
+        <!-- Chapter Card + Lower Third -->
+        <div class="frame-16x9 chapter-preview">
+          <div class="mono-tag">02 // VISUAL IDENTITY</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:30px; font-weight:800; letter-spacing:-0.025em; margin-top:4px;">Design With Restraint</div>
+          <div class="rule"></div>
+
+          <div class="lower-third-box" id="ltPreview">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; font-size:16px;">[CREATOR NAME]</div>
+            <div class="mono-tag" style="color:var(--ink-secondary); font-size:11px;">@[HANDLE] • CREATOR &amp; EDITOR</div>
+          </div>
+        </div>
+
+        <!-- Screen Callout Frame -->
+        <div class="frame-16x9">
+          <div class="screen-window">
+            <div class="mono-tag" style="color:var(--ink-secondary);">SCREEN RECORDING // 84% FRAME</div>
+            <div class="callout-focus">
+              <div class="mono-tag">STEP 01 // COBALT FOCUS</div>
+              <div style="font-size:14px; font-weight:600; margin-top:4px;">Highlight exact UI region while dimming surroundings</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px;">
+        <!-- 9:16 Safe Zone -->
+        <div class="card">
+          <div class="mono-tag" style="margin-bottom:12px;">9:16 VERTICAL SAFE-ZONE &amp; CAPTIONS</div>
+          <div class="frame-9x16-wrap">
+            <div class="frame-9x16">
+              <div class="safe-zone-box">
+                <div class="caption-9x16">
+                  MAKE EVERY CUT <span class="active">INTENTIONAL</span>
+                </div>
+              </div>
+              <div class="ui-ghost-right">
+                <div class="ui-dot"></div>
+                <div class="ui-dot"></div>
+                <div class="ui-dot"></div>
+              </div>
+              <div class="ui-ghost-bottom"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audio & Motion Spec Card -->
+        <div class="card">
+          <div class="mono-tag" style="margin-bottom:12px;">AUDIO &amp; MOTION CHEAT SHEET</div>
+          <div class="type-row">
+            <div><strong>Motion Curve</strong></div>
+            <div class="type-spec">cubic-bezier(0.16, 1, 0.3, 1) • 0% bounce</div>
+          </div>
+          <div class="type-row">
+            <div><strong>Dialogue Loudness</strong></div>
+            <div class="type-spec">-14 LUFS integrated • -1.0 dBTP max</div>
+          </div>
+          <div class="type-row">
+            <div><strong>Music Bed (Voice)</strong></div>
+            <div class="type-spec">-28 to -32 LUFS (ducked -6 dB)</div>
+          </div>
+          <div class="type-row">
+            <div><strong>Tactile UI SFX</strong></div>
+            <div class="type-spec">-19 dBFS dry click / subtle whoosh</div>
+          </div>
+          <div class="type-row">
+            <div><strong>Thumbnail Rule</strong></div>
+            <div class="type-spec">Subject + 3–4 words + 1 Cobalt focal</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    function copyHex(hex) {
+      navigator.clipboard?.writeText(hex);
+      const t = document.getElementById('toast');
+      t.textContent = 'Copied ' + hex;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1400);
+    }
+
+    function replayMotion() {
+      const lt = document.getElementById('ltPreview');
+      lt.classList.add('hidden');
+      setTimeout(() => lt.classList.remove('hidden'), 120);
+    }
+  </script>
+</body>
+</html>

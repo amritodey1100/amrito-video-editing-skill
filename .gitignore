@@ -1,0 +1,22 @@
+# Environment secrets & local caches
+tools/.env
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+node_modules/
+
+# OS & AppleDouble junk
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Rendered outputs & episode working media (kept local)
+videos/*/renders/*.mp4
+videos/*/audio/voice*.wav
+02_Footage/Proxies/*.mp4
+05_Exports/**/*.mp4
+05_Exports/**/*.mov
